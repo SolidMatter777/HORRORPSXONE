@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b1yi0547xstt8"]
+
+[ext_resource type="Script" uid="uid://bxd18dtg11wka" path="res://Scripts/flashlight.gd" id="1_5higp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sq80d"]
+size = Vector3(0.3857422, 0.20397568, 0.7571106)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sq80d"]
+size = Vector3(1, 1, 4.451172)
+
+[node name="Flashlight" type="StaticBody3D" unique_id=1004649100 groups=["Interactable"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_5higp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1303460043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009277344, 0.02889061, 0.004837036)
+shape = SubResource("BoxShape3D_sq80d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1900928595]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, -0.028124996)
+mesh = SubResource("BoxMesh_sq80d")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1485860123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2758962)
+light_color = Color(0.9647059, 0.78431374, 0, 1)
+light_energy = 5.0
+spot_range = 28.675867
+spot_angle = 36.455082

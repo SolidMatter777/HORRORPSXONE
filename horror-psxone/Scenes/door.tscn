@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://d3h8boofbym7w"]
+
+[ext_resource type="Script" uid="uid://ngkl4rmg4h1m" path="res://Scripts/door.gd" id="1_fahql"]
+[ext_resource type="Texture2D" uid="uid://dwm0js5j1uvcg" path="res://textures/wood.jpg" id="1_p0e35"]
+[ext_resource type="Texture2D" uid="uid://c1v5vsbe6xlc1" path="res://textures/metal.jpg" id="2_fahql"]
+
+[sub_resource type="Animation" id="Animation_burcv"]
+resource_name = "Open"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorBaseAngle:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.23333333, 2),
+"transitions": PackedFloat32Array(0.6830204, 1.0352634),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorBaseAngle/DoorKnobAngle/DoorKnob:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DoorBaseAngle/DoorKnobAngle:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(0.37892914, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.87266463), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_p0e35"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorBaseAngle:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorBaseAngle/DoorKnobAngle/DoorKnob:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DoorBaseAngle/DoorKnobAngle:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kj2pw"]
+_data = {
+&"Open": SubResource("Animation_burcv"),
+&"RESET": SubResource("Animation_p0e35")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ab4ky"]
+albedo_texture = ExtResource("1_p0e35")
+
+[sub_resource type="BoxMesh" id="BoxMesh_sq80d"]
+size = Vector3(2, 4.5, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a43ba"]
+albedo_texture = ExtResource("2_fahql")
+
+[sub_resource type="BoxMesh" id="BoxMesh_52p2j"]
+size = Vector3(0.5, 0.15, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sq80d"]
+size = Vector3(2, 4.5, 0.5)
+
+[node name="Door" type="StaticBody3D" unique_id=1854678274 node_paths=PackedStringArray("Anim", "Collision", "DoorBase") groups=["Interactable"]]
+script = ExtResource("1_fahql")
+Anim = NodePath("AnimationPlayer")
+Collision = NodePath("CollisionShape3D")
+DoorBase = NodePath("DoorBaseAngle/DoorBase")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1560176476]
+libraries/ = SubResource("AnimationLibrary_kj2pw")
+
+[node name="DoorBaseAngle" type="Node3D" parent="." unique_id=605864548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="DoorBase" type="MeshInstance3D" parent="DoorBaseAngle" unique_id=113524545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+material_overlay = SubResource("StandardMaterial3D_ab4ky")
+mesh = SubResource("BoxMesh_sq80d")
+
+[node name="DoorKnobAngle" type="Node3D" parent="DoorBaseAngle" unique_id=1570067130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 0)
+
+[node name="DoorKnob" type="MeshInstance3D" parent="DoorBaseAngle/DoorKnobAngle" unique_id=252413121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16900575, 0, 0)
+material_overlay = SubResource("StandardMaterial3D_a43ba")
+mesh = SubResource("BoxMesh_52p2j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1537589994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014190674, -0.008216858, 0.010864258)
+shape = SubResource("BoxShape3D_sq80d")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1687297967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0034179688, 0.0017471313, 0)
+visible = false
+operation = 2
+size = Vector3(2.0107422, 4.516403, 1)

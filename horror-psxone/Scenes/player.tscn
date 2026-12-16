@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://dafv37v58doci"]
+
+[ext_resource type="Script" uid="uid://bg7t5wk4sl0ks" path="res://Scripts/Player.gd" id="1_v0iea"]
+[ext_resource type="FontFile" uid="uid://rogu1pnsd22w" path="res://fonts/AUGUSTUS.TTF" id="2_cvnsp"]
+[ext_resource type="Shader" uid="uid://h1f23x5ve2mh" path="res://Scripts/player.gdshader" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://dxwd251crfq3f" path="res://textures/crosshair-000.png" id="4_vgqql"]
+[ext_resource type="Texture2D" uid="uid://bk6xhmqutcy44" path="res://textures/crosshair-021.png" id="5_fkybt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sq80d"]
+radius = 0.3
+height = 1.75
+
+[sub_resource type="Animation" id="Animation_v0iea"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.05, 0.45, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cvnsp"]
+resource_name = "headbob"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 0.4, 0), Vector3(0, 0.5, 0), Vector3(-0.1, 0.4, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6t5aa"]
+_data = {
+&"RESET": SubResource("Animation_v0iea"),
+&"headbob": SubResource("Animation_cvnsp")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sq80d"]
+shader = ExtResource("3_6t5aa")
+shader_parameter/grain_intensity = 0.1
+shader_parameter/min_lum = 0.0
+shader_parameter/max_lum = 1.0
+shader_parameter/time_scale = 0.5
+shader_parameter/vignette_darkness = 0.5
+shader_parameter/vignette_outer_radius = 1.00000004424012
+shader_parameter/vignette_inner_radius = 0.50000002375
+shader_parameter/scanline_intensity = 0.2
+shader_parameter/barrel_distortion = 0.15
+shader_parameter/chromatic_aberration = 0.005
+shader_parameter/crt_vignette_power = 0.750000035625
+shader_parameter/pixel_resolution_x = 320
+shader_parameter/pixel_resolution_y = 240
+shader_parameter/enable_color_quantization = true
+shader_parameter/color_quant_steps = 32.0
+shader_parameter/warble_amount = 0.002
+shader_parameter/warble_speed = 5.0
+
+[node name="Player" type="CharacterBody3D" unique_id=1118443407 node_paths=PackedStringArray("Anim", "Camera", "StateLabel", "Ray", "InteractionLabel", "IdleCrosshair", "InteractCrosshair", "ItemPos") groups=["Player"]]
+script = ExtResource("1_v0iea")
+Anim = NodePath("AnimationPlayer")
+Camera = NodePath("Camera3D")
+StateLabel = NodePath("StateLabel")
+Ray = NodePath("Camera3D/RayCast3D")
+InteractionLabel = NodePath("InteractionLabel")
+IdleCrosshair = NodePath("crosshair/Idle")
+InteractCrosshair = NodePath("crosshair/Interact")
+ItemPos = NodePath("ItemPos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1234187463]
+shape = SubResource("CapsuleShape3D_sq80d")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1940014344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.45, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=91354204]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2014875298]
+libraries/ = SubResource("AnimationLibrary_6t5aa")
+
+[node name="StateLabel" type="Label" parent="." unique_id=1136048668]
+offset_right = 534.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 50
+
+[node name="InteractionLabel" type="Label" parent="." unique_id=41703324]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 13.0
+offset_right = 20.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_cvnsp")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=15267025]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=1856885623]
+material = SubResource("ShaderMaterial_sq80d")
+offset_top = -2.0
+offset_right = 1152.0
+offset_bottom = 646.0
+
+[node name="crosshair" type="CanvasLayer" parent="." unique_id=813005716]
+
+[node name="Idle" type="TextureRect" parent="crosshair" unique_id=568576413]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_vgqql")
+
+[node name="Interact" type="TextureRect" parent="crosshair" unique_id=1148619129]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -22.0
+offset_right = 22.5
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_fkybt")
+expand_mode = 2
+
+[node name="ItemPos" type="Marker3D" parent="." unique_id=735774675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5043459, 0.1740871, -0.44251272)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ItemPos" unique_id=1503306501]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+visible = false
